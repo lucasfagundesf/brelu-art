@@ -1,3 +1,4 @@
+import { blankNotes, normalizeNotes } from "./paintNotes.js";
 import { defaults } from "./fields.js";
 import { calculate, normalize } from "./pricing.js";
 export const dataKey = "atelie-v1",
@@ -11,6 +12,8 @@ export const emptyDraft = () => ({
     ...defaults,
   },
   photo: "",
+  paintNotes: blankNotes(),
+  session: crypto.randomUUID(),
   editing: null,
 });
 export function read(key, fallback) {
@@ -33,6 +36,7 @@ export function validateData(data) {
     )
       throw Error("Peça inválida no backup.");
     calculate(item.values);
+    normalizeNotes(item.paintNotes);
   }
   for (const e of data.expenses)
     if (
@@ -45,7 +49,11 @@ export function validateData(data) {
     )
       throw Error("Gasto inválido no backup.");
   return {
-    pieces: data.pieces.map((p) => ({ ...p, values: normalize(p.values) })),
+    pieces: data.pieces.map((p) => ({
+      ...p,
+      values: normalize(p.values),
+      paintNotes: normalizeNotes(p.paintNotes),
+    })),
     expenses: data.expenses,
   };
 }
@@ -57,7 +65,13 @@ export function today() {
 }
 export function downloadBackup(data) {
   const blob = new Blob(
-    [JSON.stringify({ format: "atelie-v1", ...data }, null, 2)],
+    [
+      JSON.stringify(
+        { format: "atelie-v1", schemaVersion: 2, ...data },
+        null,
+        2,
+      ),
+    ],
     { type: "application/json" },
   );
   const url = URL.createObjectURL(blob),

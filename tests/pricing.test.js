@@ -30,3 +30,20 @@ test("backup de peça anterior à seção de pintura mantém o custo", () => {
   });
   assert.equal(calculate(data.pieces[0].values).price.toFixed(2), "29.74");
 });
+
+test("backup antigo recebe ficha vazia e conserva todos os dados", () => {
+  const piece = {id:"legacy",photo:"",values:{name:"Boiadeiro",...defaults}};
+  const expense = {id:"expense",description:"Tintas",kind:"Pintura",date:"2026-11-23",amount:40};
+  const result = validateData({format:"atelie-v1",pieces:[piece],expenses:[expense]});
+  assert.deepEqual(result.pieces[0].paintNotes,{paints:"",mixtures:"",text:"",images:[]});
+  assert.deepEqual(result.pieces[0].values,piece.values);
+  assert.deepEqual(result.expenses,[expense]);
+});
+
+test("exportação e reimportação preservam notas, imagens e legendas", () => {
+  const paintNotes = {paints:"Acrilex magenta",mixtures:"2 magenta + 1 ultramar",text:"Duas camadas\nVerniz fosco",images:[{id:"ref",caption:"Cor final",src:"data:image/png;base64,aGVsbG8="}]};
+  const data = {pieces:[{id:"new",photo:"",values:{name:"Gengar",...defaults},paintNotes}],expenses:[]};
+  const backup=JSON.parse(JSON.stringify({format:"atelie-v1",schemaVersion:2,...data}));
+  assert.deepEqual(validateData(backup),data);
+  assert.throws(()=>validateData({...data,pieces:[{...data.pieces[0],paintNotes:{...paintNotes,images:[{id:"bad",caption:"",src:"javascript:alert(1)"}]}}]}));
+});

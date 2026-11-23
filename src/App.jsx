@@ -1,3 +1,4 @@
+import { normalizeNotes } from "./paintNotes.js";
 import React, { useState, useEffect } from "react";
 import Calculator from "./Calculator.jsx";
 import Catalog from "./Catalog.jsx";
@@ -30,7 +31,12 @@ export default function App() {
     const saved = read(draftKey, null),
       base = emptyDraft();
     return saved?.values
-      ? { ...base, ...saved, values: { ...base.values, ...saved.values } }
+      ? {
+          ...base,
+          ...saved,
+          paintNotes: normalizeNotes(saved.paintNotes),
+          values: { ...base.values, ...saved.values },
+        }
       : base;
   });
   const [status, setStatus] = useState(""),
@@ -83,6 +89,7 @@ export default function App() {
     const piece = {
       id: draft.editing || crypto.randomUUID(),
       photo: draft.photo,
+      paintNotes: normalizeNotes(draft.paintNotes),
       values,
       updated: new Date().toISOString(),
     };
@@ -103,6 +110,8 @@ export default function App() {
         name: piece.values.name + (copy ? " · cópia" : ""),
       },
       photo: piece.photo,
+      paintNotes: normalizeNotes(piece.paintNotes),
+      session: crypto.randomUUID(),
       editing: copy ? null : piece.id,
     });
     go("calculadora");

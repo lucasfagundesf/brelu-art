@@ -1,3 +1,4 @@
+import PaintNotes from "./PaintNotes.jsx";
 import React, { useRef } from "react";
 import { groups } from "./fields.js";
 import { calculate, money } from "./pricing.js";
@@ -171,6 +172,12 @@ export default function Calculator({ draft, setDraft, save, reset, notify }) {
             venda.
           </p>
         </div>
+        <PaintNotes
+          key={draft.session}
+          notes={draft.paintNotes}
+          setDraft={setDraft}
+          notify={notify}
+        />
       </form>
       <div className="resultcolumn">
         <div className="result">

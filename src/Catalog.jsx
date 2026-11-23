@@ -1,6 +1,8 @@
+import PieceDetails from "./PieceDetails.jsx";
 import React, { useState } from "react";
 import { calculate, money } from "./pricing.js";
 export default function Catalog({ pieces, onOpen, onDelete, onNew }) {
+  const [selected, setSelected] = useState(null);
   const [search, setSearch] = useState(""),
     [version, setVersion] = useState("");
   const rows = pieces.filter(
@@ -49,8 +51,9 @@ export default function Catalog({ pieces, onOpen, onDelete, onNew }) {
                   Custo {money(r.cost)} · Margem {v.margin}%
                 </p>
                 <div className="actions">
+                  <button onClick={() => setSelected(piece)}>Visualizar</button>
                   <button onClick={() => onOpen(piece, false)}>
-                    Editar cálculo
+                    Editar peça
                   </button>
                   <button onClick={() => onOpen(piece, true)}>Duplicar</button>
                   <button onClick={() => onDelete(piece)}>Excluir</button>
@@ -67,6 +70,16 @@ export default function Catalog({ pieces, onOpen, onDelete, onNew }) {
           </div>
         )}
       </div>
+      {selected && (
+        <PieceDetails
+          piece={selected}
+          onClose={() => setSelected(null)}
+          onEdit={() => {
+            onOpen(selected, false);
+            setSelected(null);
+          }}
+        />
+      )}
     </>
   );
 }

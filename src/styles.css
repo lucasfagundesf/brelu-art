@@ -878,3 +878,172 @@ nav button.active {
     border-radius: 10px;
   }
 }
+
+textarea {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 12px;
+  font: inherit;
+  color: var(--ink);
+  resize: vertical;
+  background: white;
+}
+textarea:focus {
+  outline: 2px solid #8aab65;
+  outline-offset: 1px;
+}
+.paint-notes > label {
+  margin-top: 20px;
+}
+.notes-images {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 16px;
+}
+.notes-images figure {
+  margin: 12px 0;
+  min-width: 0;
+}
+.notes-images img {
+  display: block;
+  width: 100%;
+  height: 180px;
+  object-fit: contain;
+  background: #f0f3ed;
+  border-radius: 10px;
+}
+.notes-images label {
+  margin: 10px 0;
+}
+.notes-images button,
+.dialog-actions > button,
+.dialog-heading button {
+  padding: 9px 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--ink);
+}
+.notes-images figcaption {
+  padding: 8px 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.piece-dialog {
+  padding: 0;
+  border: 0;
+  border-radius: 18px;
+  width: min(850px, calc(100% - 24px));
+  max-height: 90dvh;
+  overflow: auto;
+  color: var(--ink);
+  background: var(--paper);
+}
+.piece-dialog::backdrop {
+  background: #102b2cd1;
+}
+.piece-dialog-content {
+  padding: 26px;
+}
+.dialog-heading {
+  height: auto;
+  padding: 0 0 18px;
+  gap: 15px;
+  letter-spacing: normal;
+  font-size: 13px;
+}
+.dialog-heading h2 {
+  font-size: 23px;
+  overflow-wrap: anywhere;
+}
+.dialog-heading p {
+  margin: 8px 0 0;
+}
+.dialog-heading button {
+  font-size: 23px;
+}
+.piece-hero {
+  display: block;
+  max-height: 320px;
+  width: 100%;
+  object-fit: contain;
+  margin: 20px 0;
+  border-radius: 12px;
+}
+.detail-totals {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 12px;
+  margin: 24px 0;
+}
+.detail-totals > div {
+  padding: 16px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.detail-totals span,
+.detail-totals strong {
+  display: block;
+}
+.detail-totals span {
+  font-size: 11px;
+  margin-bottom: 8px;
+}
+.detail-totals strong {
+  font-size: 20px;
+}
+.detail-list {
+  margin: 16px 0 28px;
+}
+.detail-list > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 12px;
+}
+.detail-list dd {
+  margin: 0;
+  white-space: nowrap;
+}
+.detail-notes {
+  background: white;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  margin: 12px 0;
+}
+.detail-notes h4 {
+  margin: 0 0 12px;
+}
+.detail-notes p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin: 0;
+  line-height: 1.7;
+}
+.dialog-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+  margin-top: 24px;
+}
+.dialog-actions .primary {
+  background: var(--lime);
+}
+.actions {
+  flex-wrap: wrap;
+}
+@media (max-width: 600px) {
+  .piece-dialog-content {
+    padding: 16px;
+  }
+  .detail-totals {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
