@@ -1,0 +1,1048 @@
+.admin-shell {
+  --ink: #253d36;
+  --muted: #7a827c;
+  --paper: #f7f8f3;
+  --line: #e5e9df;
+  --green: #214e3d;
+  --lime: #daed98;
+}
+.admin-shell * {
+  box-sizing: border-box;
+}
+.admin-shell {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font:
+    14px "DM Sans",
+    sans-serif;
+}
+.admin-shell button,
+.admin-shell input,
+.admin-shell select {
+  font: inherit;
+}
+.admin-shell button,
+.admin-shell a,
+.admin-shell label.upload,
+.admin-shell summary {
+  cursor: pointer;
+}
+.admin-shell button {
+  transition: 0.18s;
+}
+.admin-shell button:hover {
+  filter: brightness(0.94);
+  transform: translateY(-1px);
+}
+.admin-shell button:focus-visible,
+.admin-shell a:focus-visible,
+.admin-shell summary:focus-visible {
+  outline: 3px solid #9db95a;
+  outline-offset: 3px;
+}
+.admin-shell aside {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: 242px;
+  background: #fff;
+  border-right: 1px solid var(--line);
+  padding: 34px 22px;
+  display: flex;
+  flex-direction: column;
+}
+.admin-shell .brand {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  text-decoration: none;
+  color: var(--ink);
+  font:
+    800 30px Manrope,
+    sans-serif;
+  letter-spacing: -1px;
+}
+.admin-shell .brandmark {
+  background: var(--green);
+  color: var(--lime);
+  border-radius: 14px;
+  width: 45px;
+  height: 48px;
+  text-align: center;
+}
+.admin-shell .brand small {
+  display: block;
+  font:
+    9px "DM Sans",
+    sans-serif;
+  letter-spacing: 2px;
+  margin-top: 3px;
+}
+.admin-shell .navlabel {
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  color: #8f9891;
+  margin: 58px 10px 17px;
+}
+.admin-shell nav button {
+  width: 100%;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  text-align: left;
+  border: 0;
+  background: none;
+  padding: 15px 12px;
+  margin-bottom: 8px;
+  border-radius: 9px;
+  color: #6b7870;
+}
+.admin-shell nav button.active {
+  background: #eaf0df;
+  color: #305234;
+  font-weight: 700;
+}
+.admin-shell nav b {
+  margin-left: auto;
+  font-size: 11px;
+}
+.admin-shell .asidebottom {
+  margin-top: auto;
+  padding: 18px 9px 0;
+  font-size: 11px;
+  color: #738176;
+  line-height: 1.6;
+}
+.admin-shell .asidebottom p {
+  font-size: 11px;
+  color: #929b94;
+}
+.admin-shell .statusdot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  background: #7c9f52;
+  border-radius: 50%;
+  margin-right: 5px;
+}
+.admin-shell .link {
+  display: block;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  padding: 6px 0;
+  font-size: 12px;
+}
+.admin-shell main {
+  margin-left: 242px;
+  padding: 0 42px;
+  max-width: 1600px;
+}
+.admin-shell header {
+  height: 78px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+}
+.admin-shell .badge {
+  font-size: 11px;
+  letter-spacing: 0;
+  background: #fff;
+  border: 1px solid var(--line);
+  padding: 8px 13px;
+  border-radius: 20px;
+}
+.admin-shell .intro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 38px 0 30px;
+}
+.admin-shell .eyebrow {
+  font-size: 10px;
+  letter-spacing: 1.6px;
+  color: #7c8b6a;
+  font-weight: bold;
+}
+.admin-shell h1 {
+  font:
+    700 33px Manrope,
+    sans-serif;
+  letter-spacing: -1.4px;
+  margin: 9px 0 10px;
+}
+.admin-shell .intro p {
+  color: var(--muted);
+  margin: 0;
+  line-height: 1.7;
+}
+.admin-shell .introart {
+  position: relative;
+  font-size: 80px;
+  color: #b5c7a0;
+  line-height: 1;
+  width: 110px;
+  text-align: center;
+  transform: rotate(-12deg);
+}
+.admin-shell .introart span {
+  font-size: 11px;
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  background: #e5ebd8;
+  border-radius: 50%;
+  padding: 12px;
+  transform: rotate(12deg);
+}
+.admin-shell .workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 330px;
+  gap: 24px;
+  align-items: start;
+}
+.admin-shell .panel {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 25px;
+  margin-bottom: 20px;
+}
+.admin-shell .sectiontitle {
+  display: flex;
+  gap: 13px;
+  align-items: center;
+  margin-bottom: 24px;
+}
+.admin-shell .step {
+  background: #f0f3e8;
+  border-radius: 9px;
+  padding: 9px;
+  color: #799453;
+  font-size: 12px;
+  font-weight: 700;
+}
+.admin-shell h2 {
+  font:
+    700 17px Manrope,
+    sans-serif;
+  margin: 0 0 5px;
+}
+.admin-shell .sectiontitle p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+.admin-shell .tag {
+  margin-left: auto;
+  font-size: 9px;
+  color: #8a9783;
+  letter-spacing: 1px;
+}
+.admin-shell .identity {
+  display: flex;
+  gap: 17px;
+  margin-bottom: 20px;
+}
+.admin-shell .photo {
+  width: 100px;
+  min-width: 100px;
+  min-height: 113px;
+  border: 1px dashed #cbd4c0;
+  border-radius: 9px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #859775;
+  background: #f8faf3;
+  font-size: 25px;
+  overflow: hidden;
+  position: relative;
+}
+.admin-shell .photo small {
+  font-size: 10px;
+  margin-top: 7px;
+}
+.admin-shell .photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.admin-shell .identityfields {
+  flex: 1;
+  min-width: 0;
+}
+.admin-shell .fields {
+  display: grid;
+  gap: 16px 14px;
+}
+.admin-shell .two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.admin-shell .three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.admin-shell label {
+  display: block;
+  font-size: 11px;
+  font-weight: 500;
+  color: #637064;
+}
+.admin-shell input,
+.admin-shell select {
+  display: block;
+  width: 100%;
+  border: 1px solid #e0e5db;
+  border-radius: 7px;
+  padding: 11px 10px;
+  color: var(--ink);
+  background: #fff;
+  margin-top: 7px;
+  outline: none;
+  min-width: 0;
+}
+.admin-shell input:focus,
+.admin-shell select:focus {
+  border-color: #8aab65;
+  box-shadow: 0 0 0 3px #eaf0df;
+}
+.admin-shell input::placeholder {
+  color: #a5ada3;
+}
+.admin-shell .identityfields > .fields {
+  margin-top: 12px;
+}
+.admin-shell .hint {
+  color: #959c91;
+  font-size: 10px;
+  line-height: 1.6;
+  margin: 16px 0 0;
+}
+.admin-shell details {
+  margin-top: 22px;
+  border-top: 1px solid var(--line);
+}
+.admin-shell summary {
+  list-style: none;
+  font-size: 12px;
+  padding: 18px 0 2px;
+}
+.admin-shell summary span {
+  float: right;
+}
+.admin-shell details[open] summary {
+  padding-bottom: 20px;
+}
+.admin-shell #saleFields {
+  margin-top: 18px;
+}
+.admin-shell .result {
+  background: var(--green);
+  border-radius: 15px;
+  padding: 25px;
+  color: white;
+}
+.admin-shell .resulttop {
+  display: flex;
+  justify-content: space-between;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  color: #c1d1b8;
+}
+.admin-shell .result h2 {
+  font-size: 14px;
+  color: #cfdecb;
+  margin-top: 23px;
+  font-weight: 400;
+}
+.admin-shell .price {
+  font:
+    700 42px Manrope,
+    sans-serif;
+  letter-spacing: -2px;
+  margin: 12px 0;
+}
+.admin-shell .marginpill {
+  display: inline-block;
+  background: #ffffff15;
+  border: 1px solid #ffffff15;
+  border-radius: 20px;
+  color: #dcecaa;
+  font-size: 10px;
+  padding: 6px 10px;
+}
+.admin-shell .divider {
+  height: 1px;
+  background: #ffffff20;
+  margin: 25px 0 20px;
+}
+.admin-shell .resultrow {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  margin: 16px 0;
+  color: #d1dbce;
+}
+.admin-shell .resultrow strong {
+  color: white;
+}
+.admin-shell .profit {
+  color: var(--lime);
+}
+.admin-shell .profit strong {
+  color: var(--lime);
+}
+.admin-shell .minimum {
+  background: #183f30;
+  padding: 14px 12px;
+  border-radius: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 10px;
+  margin: 22px 0;
+}
+.admin-shell .minimum strong {
+  font-size: 14px;
+  white-space: nowrap;
+}
+.admin-shell .primary {
+  border: 0;
+  border-radius: 8px;
+  background: var(--lime);
+  color: #284333;
+  padding: 13px 17px;
+  font-weight: 700;
+  font-size: 12px;
+}
+.admin-shell .result .primary,
+.admin-shell .ghost {
+  width: 100%;
+}
+.admin-shell .ghost {
+  background: none;
+  border: 1px solid #ffffff25;
+  color: #dbe5d7;
+  border-radius: 8px;
+  padding: 11px;
+  margin-top: 10px;
+  font-size: 11px;
+}
+.admin-shell .resultnote {
+  font-size: 10px;
+  color: #9db6a7;
+  text-align: center;
+  line-height: 1.7;
+  margin: 17px 0 0;
+}
+.admin-shell .breakdown {
+  margin: 20px 0 0;
+  padding: 22px;
+}
+.admin-shell h3 {
+  font-size: 13px;
+  margin: 0 0 20px;
+}
+.admin-shell .barrow {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  margin-top: 14px;
+}
+.admin-shell .bar {
+  height: 4px;
+  background: #f0f3e9;
+  margin-top: 7px;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.admin-shell .bar i {
+  display: block;
+  height: 100%;
+  background: #9bb977;
+}
+.admin-shell .tip {
+  display: flex;
+  gap: 13px;
+  color: #899276;
+  font-size: 11px;
+  line-height: 1.7;
+  padding: 12px 6px;
+}
+.admin-shell .tip > span {
+  font-size: 23px;
+}
+.admin-shell .tip b {
+  color: #6b7b5e;
+}
+.admin-shell footer {
+  padding: 30px 0;
+  color: #9ba292;
+  font-size: 10px;
+  display: flex;
+  justify-content: space-between;
+}
+.admin-shell .toolbar {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+.admin-shell .toolbar input {
+  margin: 0;
+  flex: 1;
+}
+.admin-shell .toolbar select {
+  width: 175px;
+  margin: 0;
+}
+.admin-shell .cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+.admin-shell .card {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: white;
+  overflow: hidden;
+}
+.admin-shell .cardvisual {
+  height: 175px;
+  background: linear-gradient(135deg, #dce7c8, #eef1e5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 65px;
+  color: #90a772;
+}
+.admin-shell .cardvisual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.admin-shell .cardbody {
+  padding: 20px;
+}
+.admin-shell .cardmeta {
+  font-size: 10px;
+  color: #8b987e;
+  margin-bottom: 9px;
+}
+.admin-shell .card h3 {
+  margin: 0 0 15px;
+  font-size: 17px;
+}
+.admin-shell .cardprice {
+  font-size: 25px;
+  font-weight: 700;
+}
+.admin-shell .card p {
+  font-size: 11px;
+  color: #829079;
+}
+.admin-shell .actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 17px;
+}
+.admin-shell .actions button {
+  border: 1px solid var(--line);
+  background: #f5f7ef;
+  padding: 8px;
+  border-radius: 5px;
+  font-size: 11px;
+}
+.admin-shell .empty {
+  padding: 65px 25px;
+  text-align: center;
+  background: #fff;
+  border: 1px dashed #dce4d1;
+  border-radius: 14px;
+  grid-column: 1/-1;
+  color: #7e8d72;
+}
+.admin-shell .empty h2 {
+  color: var(--ink);
+}
+.admin-shell .expenseintro p {
+  color: var(--muted);
+  line-height: 1.7;
+  max-width: 850px;
+}
+.admin-shell .expensegrid {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 22px;
+}
+.admin-shell #expenseForm label {
+  margin: 18px 0;
+}
+.admin-shell #expenseForm .primary {
+  width: 100%;
+}
+.admin-shell .expensehead {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: center;
+}
+.admin-shell .expensehead input {
+  width: 150px;
+  margin: 0;
+}
+.admin-shell .expenseTotal {
+  font-size: 32px;
+  font-weight: 700;
+  margin: 25px 0;
+}
+.admin-shell .expenseitem {
+  padding: 15px 0;
+  border-top: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.admin-shell .expenseitem small {
+  display: block;
+  color: var(--muted);
+  margin-top: 5px;
+}
+.admin-shell .expenseitem strong {
+  margin-left: auto;
+  white-space: nowrap;
+}
+.admin-shell .expenseitem button {
+  background: none;
+  border: 0;
+  color: #9c6d59;
+}
+.admin-shell #toast {
+  position: fixed;
+  bottom: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #203d31;
+  color: white;
+  border-radius: 10px;
+  padding: 14px 22px;
+  box-shadow: 0 8px 35px #0002;
+  display: none;
+  z-index: 10;
+}
+.admin-shell #error {
+  color: #ffe0b4;
+  font-size: 12px;
+  line-height: 1.6;
+  margin-top: 15px;
+}
+.admin-shell [hidden] {
+  display: none !important;
+}
+@media (min-width: 1400px) {
+  .admin-shell main {
+    padding: 0 55px;
+  }
+  .admin-shell .workspace {
+    grid-template-columns: minmax(0, 1fr) 370px;
+  }
+}
+@media (max-width: 1100px) {
+  .admin-shell aside {
+    width: 205px;
+    padding: 30px 15px;
+  }
+  .admin-shell main {
+    margin-left: 205px;
+    padding: 0 24px;
+  }
+  .admin-shell .workspace {
+    grid-template-columns: minmax(0, 1fr) 290px;
+    gap: 17px;
+  }
+  .admin-shell .panel {
+    padding: 20px;
+  }
+  .admin-shell .three {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .admin-shell .introart {
+    display: none;
+  }
+  .admin-shell .cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .admin-shell .expensegrid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 800px) {
+  .admin-shell aside {
+    position: relative;
+    width: 100%;
+    padding: 18px 20px;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .admin-shell .brand {
+    font-size: 23px;
+  }
+  .admin-shell .brandmark {
+    height: 40px;
+    width: 40px;
+  }
+  .admin-shell .navlabel,
+  .admin-shell .asidebottom p {
+    display: none;
+  }
+  .admin-shell nav {
+    display: flex;
+    margin-top: 20px;
+    gap: 5px;
+  }
+  .admin-shell nav button {
+    margin: 0;
+    padding: 10px 7px;
+    font-size: 11px;
+    gap: 6px;
+    justify-content: center;
+  }
+  .admin-shell .asidebottom {
+    padding: 10px 0 0;
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    font-size: 9px;
+    flex-wrap: wrap;
+  }
+  .admin-shell .asidebottom .link {
+    font-size: 10px;
+  }
+  .admin-shell .statusdot {
+    display: none;
+  }
+  .admin-shell main {
+    margin: 0;
+    padding: 0 18px;
+  }
+  .admin-shell header {
+    height: 55px;
+    font-size: 8px;
+  }
+  .admin-shell .badge {
+    font-size: 9px;
+  }
+  .admin-shell .intro {
+    padding: 28px 0 24px;
+  }
+  .admin-shell h1 {
+    font-size: 28px;
+  }
+  .admin-shell .intro p {
+    font-size: 12px;
+  }
+  .admin-shell .workspace {
+    grid-template-columns: 1fr;
+  }
+  .admin-shell .resultcolumn {
+    display: flex;
+    flex-direction: column;
+  }
+  .admin-shell .result {
+    order: 0;
+  }
+  .admin-shell .result .price {
+    font-size: 44px;
+  }
+  .admin-shell .identity {
+    gap: 12px;
+  }
+  .admin-shell .photo {
+    width: 78px;
+    min-width: 78px;
+  }
+  .admin-shell .sectiontitle {
+    gap: 10px;
+  }
+  .admin-shell .tag {
+    font-size: 8px;
+  }
+  .admin-shell .toolbar {
+    flex-wrap: wrap;
+  }
+  .admin-shell .toolbar input {
+    flex-basis: 100%;
+  }
+  .admin-shell .cards {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .admin-shell .cardbody {
+    padding: 14px;
+  }
+  .admin-shell .cardvisual {
+    height: 140px;
+  }
+  .admin-shell .card h3 {
+    font-size: 15px;
+  }
+  .admin-shell .actions {
+    flex-wrap: wrap;
+  }
+  .admin-shell footer {
+    line-height: 1.6;
+    gap: 10px;
+  }
+  .admin-shell .expensehead {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 420px) {
+  .admin-shell .cards {
+    grid-template-columns: 1fr;
+  }
+  .admin-shell .identity .two {
+    grid-template-columns: 1fr;
+  }
+  .admin-shell .photo {
+    min-height: 160px;
+  }
+  .admin-shell .badge {
+    display: none;
+  }
+}
+
+.admin-shell .paintsummary {
+  background: #f0f5e7;
+  color: #4f6940;
+  padding: 13px;
+  border-radius: 8px;
+  font-size: 12px;
+  line-height: 1.6;
+  margin: 20px 0 0;
+}
+
+.admin-shell .brand {
+  flex-direction: column;
+  text-align: center;
+  font-size: 25px;
+  gap: 12px;
+}
+.admin-shell .brandlogo {
+  display: block;
+  width: 150px;
+  height: 150px;
+  object-fit: contain;
+  border-radius: 16px;
+}
+.admin-shell .navlabel {
+  margin-top: 30px;
+}
+.admin-shell {
+  --green: #18494b;
+  --lime: #ffe5b7;
+}
+.admin-shell .result {
+  background: #18494b;
+}
+.admin-shell .minimum {
+  background: #123b3d;
+}
+.admin-shell .marginpill {
+  color: #ffe5b7;
+}
+.admin-shell .profit,
+.admin-shell .profit strong {
+  color: #ffe5b7;
+}
+.admin-shell nav button.active {
+  background: #e5eeee;
+  color: #18494b;
+}
+@media (max-width: 800px) {
+  .admin-shell .brand {
+    flex-direction: row;
+    text-align: left;
+    font-size: 24px;
+  }
+  .admin-shell .brandlogo {
+    width: 66px;
+    height: 66px;
+    border-radius: 10px;
+  }
+}
+
+.admin-shell textarea {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 12px;
+  font: inherit;
+  color: var(--ink);
+  resize: vertical;
+  background: white;
+}
+.admin-shell textarea:focus {
+  outline: 2px solid #8aab65;
+  outline-offset: 1px;
+}
+.admin-shell .paint-notes > label {
+  margin-top: 20px;
+}
+.admin-shell .notes-images {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 16px;
+}
+.admin-shell .notes-images figure {
+  margin: 12px 0;
+  min-width: 0;
+}
+.admin-shell .notes-images img {
+  display: block;
+  width: 100%;
+  height: 180px;
+  object-fit: contain;
+  background: #f0f3ed;
+  border-radius: 10px;
+}
+.admin-shell .notes-images label {
+  margin: 10px 0;
+}
+.admin-shell .notes-images button,
+.admin-shell .dialog-actions > button,
+.admin-shell .dialog-heading button {
+  padding: 9px 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--ink);
+}
+.admin-shell .notes-images figcaption {
+  padding: 8px 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.admin-shell .piece-dialog {
+  padding: 0;
+  border: 0;
+  border-radius: 18px;
+  width: min(850px, calc(100% - 24px));
+  max-height: 90dvh;
+  overflow: auto;
+  color: var(--ink);
+  background: var(--paper);
+}
+.admin-shell .piece-dialog::backdrop {
+  background: #102b2cd1;
+}
+.admin-shell .piece-dialog-content {
+  padding: 26px;
+}
+.admin-shell .dialog-heading {
+  height: auto;
+  padding: 0 0 18px;
+  gap: 15px;
+  letter-spacing: normal;
+  font-size: 13px;
+}
+.admin-shell .dialog-heading h2 {
+  font-size: 23px;
+  overflow-wrap: anywhere;
+}
+.admin-shell .dialog-heading p {
+  margin: 8px 0 0;
+}
+.admin-shell .dialog-heading button {
+  font-size: 23px;
+}
+.admin-shell .piece-hero {
+  display: block;
+  max-height: 320px;
+  width: 100%;
+  object-fit: contain;
+  margin: 20px 0;
+  border-radius: 12px;
+}
+.admin-shell .detail-totals {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 12px;
+  margin: 24px 0;
+}
+.admin-shell .detail-totals > div {
+  padding: 16px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.admin-shell .detail-totals span,
+.admin-shell .detail-totals strong {
+  display: block;
+}
+.admin-shell .detail-totals span {
+  font-size: 11px;
+  margin-bottom: 8px;
+}
+.admin-shell .detail-totals strong {
+  font-size: 20px;
+}
+.admin-shell .detail-list {
+  margin: 16px 0 28px;
+}
+.admin-shell .detail-list > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 12px;
+}
+.admin-shell .detail-list dd {
+  margin: 0;
+  white-space: nowrap;
+}
+.admin-shell .detail-notes {
+  background: white;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  margin: 12px 0;
+}
+.admin-shell .detail-notes h4 {
+  margin: 0 0 12px;
+}
+.admin-shell .detail-notes p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin: 0;
+  line-height: 1.7;
+}
+.admin-shell .dialog-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+  margin-top: 24px;
+}
+.admin-shell .dialog-actions .primary {
+  background: var(--lime);
+}
+.admin-shell .actions {
+  flex-wrap: wrap;
+}
+@media (max-width: 600px) {
+  .admin-shell .piece-dialog-content {
+    padding: 16px;
+  }
+  .admin-shell .detail-totals {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

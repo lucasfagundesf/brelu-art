@@ -6,7 +6,7 @@ export default function Expenses({ expenses, onAdd, onDelete }) {
   const rows = expenses
     .filter((e) => e.date.startsWith(month))
     .sort((a, b) => b.date.localeCompare(a.date));
-  function submit(event) {
+  async function submit(event) {
     event.preventDefault();
     const form = event.currentTarget,
       v = Object.fromEntries(new FormData(form));
@@ -16,7 +16,7 @@ export default function Expenses({ expenses, onAdd, onDelete }) {
       amount: Number(v.amount),
       id: crypto.randomUUID(),
     };
-    if (item.description && onAdd(item)) {
+    if (item.description && (await onAdd(item))) {
       form.reset();
       setMonth(item.date.slice(0, 7));
     }

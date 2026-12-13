@@ -1,13 +1,16 @@
+import { productReference } from "./domain/catalog.js";
 import PieceDetails from "./PieceDetails.jsx";
 import React, { useState } from "react";
 import { calculate, money } from "./pricing.js";
-export default function Catalog({ pieces, onOpen, onDelete, onNew }) {
+export default function Catalog({ pieces, onOpen, onDelete, onNew, onSale }) {
   const [selected, setSelected] = useState(null);
   const [search, setSearch] = useState(""),
     [version, setVersion] = useState("");
   const rows = pieces.filter(
     (p) =>
-      p.values.name.toLowerCase().includes(search.toLowerCase()) &&
+      [p.values.name, productReference(p.id)].some((term) =>
+        term.toLowerCase().includes(search.trim().toLowerCase()),
+      ) &&
       (!version || p.values.version === version),
   );
   return (
@@ -15,7 +18,7 @@ export default function Catalog({ pieces, onOpen, onDelete, onNew }) {
       <div className="toolbar">
         <input
           aria-label="Buscar peça"
-          placeholder="Buscar uma peça…"
+          placeholder="Nome ou referência…"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
         />
@@ -42,18 +45,25 @@ export default function Catalog({ pieces, onOpen, onDelete, onNew }) {
                 {piece.photo ? <img src={piece.photo} alt={v.name} /> : "◈"}
               </div>
               <div className="cardbody">
+                <span
+                  className={
+                    "publication-status " +
+                    (piece.commerce?.published ? "live" : "")
+                  }
+                >
+                  {piece.commerce?.published ? "Publicado" : "Rascunho"}
+                </span>
                 <div className="cardmeta">
-                  {v.category} · {v.version}
+                  {v.category} · {v.version} · {productReference(piece.id)}
                 </div>
                 <h3>{v.name}</h3>
                 <div className="cardprice">{money(r.price)}</div>
-                <p>
-                  Custo {money(r.cost)} · Margem {v.margin}%
-                </p>
+                <p>Preço sugerido · Custo {money(r.cost)}</p>
                 <div className="actions">
                   <button onClick={() => setSelected(piece)}>Visualizar</button>
-                  <button onClick={() => onOpen(piece, false)}>
-                    Editar peça
+                  <button onClick={() => onOpen(piece, false)}>Produção</button>
+                  <button onClick={() => onSale(piece)}>
+                    Venda e publicação
                   </button>
                   <button onClick={() => onOpen(piece, true)}>Duplicar</button>
                   <button onClick={() => onDelete(piece)}>Excluir</button>

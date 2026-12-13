@@ -1,6 +1,13 @@
 import { blankNotes, normalizeNotes } from "./paintNotes.js";
 import { defaults } from "./fields.js";
 import { calculate, normalize } from "./pricing.js";
+import {
+  blankCommerce,
+  normalizeCommerce,
+  validatePublication,
+  validateSettings,
+  safeImage,
+} from "./domain/catalog.js";
 export const dataKey = "atelie-v1",
   draftKey = "brelu-draft-v1";
 export const emptyDraft = () => ({
@@ -13,6 +20,7 @@ export const emptyDraft = () => ({
   },
   photo: "",
   paintNotes: blankNotes(),
+  commerce: blankCommerce(),
   session: crypto.randomUUID(),
   editing: null,
 });
@@ -31,12 +39,12 @@ export function validateData(data) {
       typeof item.id !== "string" ||
       typeof item.values?.name !== "string" ||
       typeof item.photo !== "string" ||
-      (item.photo &&
-        !/^data:image\/(png|jpeg|webp);base64,[a-z0-9+/=]+$/i.test(item.photo))
+      (item.photo && !safeImage(item.photo))
     )
       throw Error("Peça inválida no backup.");
     calculate(item.values);
     normalizeNotes(item.paintNotes);
+    validatePublication(item);
   }
   for (const e of data.expenses)
     if (
@@ -48,13 +56,20 @@ export function validateData(data) {
       e.amount <= 0
     )
       throw Error("Gasto inválido no backup.");
+  if (
+    new Set(data.pieces.map((p) => p.id)).size !== data.pieces.length ||
+    new Set(data.expenses.map((e) => e.id)).size !== data.expenses.length
+  )
+    throw Error("O backup contém IDs repetidos.");
   return {
     pieces: data.pieces.map((p) => ({
       ...p,
       values: normalize(p.values),
       paintNotes: normalizeNotes(p.paintNotes),
+      commerce: normalizeCommerce(p.commerce),
     })),
     expenses: data.expenses,
+    ...(data.settings ? { settings: validateSettings(data.settings) } : {}),
   };
 }
 export function today() {
@@ -63,11 +78,11 @@ export function today() {
     .toISOString()
     .slice(0, 10);
 }
-export function downloadBackup(data) {
+export function downloadBackup(data, beforeImport = false) {
   const blob = new Blob(
     [
       JSON.stringify(
-        { format: "atelie-v1", schemaVersion: 2, ...data },
+        { ...data, format: "atelie-v1", schemaVersion: 3 },
         null,
         2,
       ),
@@ -77,11 +92,15 @@ export function downloadBackup(data) {
   const url = URL.createObjectURL(blob),
     link = document.createElement("a");
   link.href = url;
-  link.download = "brelu-art-backup-" + today() + ".json";
+  link.download = beforeImport
+    ? "brelu-antes-da-importacao-" +
+      new Date().toISOString().replace(/[:.]/g, "-") +
+      ".json"
+    : "brelu-art-backup-" + today() + ".json";
   link.click();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
 }
-export async function resizePhoto(file) {
+export async function resizePhoto(file, maxSide = 1200) {
   if (
     !["image/png", "image/jpeg", "image/webp"].includes(file.type) ||
     file.size > 10 * 1024 * 1024
@@ -89,7 +108,7 @@ export async function resizePhoto(file) {
     throw Error("Escolha uma imagem JPG, PNG ou WebP de até 10 MB.");
   const bitmap = await createImageBitmap(file);
   try {
-    const scale = Math.min(1, 600 / Math.max(bitmap.width, bitmap.height)),
+    const scale = Math.min(1, maxSide / Math.max(bitmap.width, bitmap.height)),
       canvas = document.createElement("canvas");
     canvas.width = bitmap.width * scale;
     canvas.height = bitmap.height * scale;
