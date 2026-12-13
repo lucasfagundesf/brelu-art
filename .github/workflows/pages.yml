@@ -12,6 +12,9 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      deployment: false
     steps:
       - uses: actions/checkout@v6
         with:
@@ -27,10 +30,14 @@ jobs:
           VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL || secrets.VITE_SUPABASE_URL }}
           VITE_SUPABASE_PUBLISHABLE_KEY: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY || secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
         run: |
-          if [ -z "$VITE_SUPABASE_URL" ] || [ -z "$VITE_SUPABASE_PUBLISHABLE_KEY" ]; then
-            echo "::error::Cadastre VITE_SUPABASE_URL e VITE_SUPABASE_PUBLISHABLE_KEY em Settings > Secrets and variables > Actions > Variables."
-            exit 1
-          fi
+          missing=0
+          for field in VITE_SUPABASE_URL VITE_SUPABASE_PUBLISHABLE_KEY; do
+            if [ -z "${!field}" ]; then
+              echo "::error::Falta $field nas variáveis do repositório ou do ambiente github-pages."
+              missing=1
+            fi
+          done
+          if [ "$missing" -eq 1 ]; then exit 1; fi
           node -e "const url = new URL(process.env.VITE_SUPABASE_URL); if (url.protocol !== 'https:' || url.username || url.password || url.hostname.toLowerCase() === 'seu-projeto.supabase.co') throw Error('Confira a URL do Supabase.')"
           npm run build
           test -s dist/index.html
